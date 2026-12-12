@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoteFahne — Mod Portfolio</title>
+<meta name="description" content="Portfolio of RoteFahne: Starfield Creations, a galaxy-wide Starfield terrain overhaul, and Total War: WARHAMMER III voice mods.">
+<style>
+  :root {
+    --bg: #0f1114; --panel: #171a1f; --line: #2a2f37; --text: #e6e3dd; --muted: #a29e96;
+    --accent: #d9783b; --accent2: #7fb3c8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.hero { position: relative; min-height: min(62vh, 620px); display: flex; align-items: flex-end;
+    background: linear-gradient(180deg, rgba(15,17,20,.15) 0%, rgba(15,17,20,.55) 55%, var(--bg) 100%), url("img/terrain_01.jpg") center/cover no-repeat; }
+  .hero .wrap { padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; margin: 0 0 10px; letter-spacing: .5px; }
+  .hero p.tag { font-size: clamp(18px, 2.2vw, 22px); color: #f0ece4; margin: 0 0 22px; max-width: 760px; }
+  nav.jump a { display: inline-block; margin: 0 10px 10px 0; padding: 8px 16px; border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px; color: #fff; background: rgba(0,0,0,.25); font-size: 15px; }
+  nav.jump a:hover { background: rgba(0,0,0,.5); text-decoration: none; }
+  section { padding: 64px 0 24px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  .kicker { color: var(--accent); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); margin: 0 0 8px; line-height: 1.15; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .lead { font-size: 19px; max-width: 860px; margin: 0 0 22px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 26px 0; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .fact b { display: block; font-size: 26px; color: #fff; line-height: 1.2; }
+  .fact span { color: var(--muted); font-size: 14px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 22px 0; }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  .gallery a { display: block; border-radius: 8px; overflow: hidden; background: #000; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 16 / 7; transition: transform .25s; }
+  .gallery.three img { aspect-ratio: 16 / 9; }
+  .gallery a:hover img { transform: scale(1.03); }
+  .gallery .wide { grid-column: 1 / -1; }
+  .gallery .wide img { aspect-ratio: 21 / 7; }
+  h3 { font-size: 21px; margin: 34px 0 10px; }
+  ul.points { padding-left: 20px; margin: 0; max-width: 900px; }
+  ul.points li { margin: 0 0 10px; }
+  ul.points li b { color: #fff; }
+  .btns { margin: 26px 0 8px; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; background: var(--accent); color: #111; font-weight: 600; margin: 0 10px 10px 0; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .note { background: var(--panel); border-left: 3px solid var(--accent2); padding: 12px 16px; border-radius: 6px; color: var(--muted); font-size: 15px; max-width: 900px; margin: 22px 0; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; }
+  .card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; color: var(--text); }
+  .card:hover { border-color: var(--accent); text-decoration: none; }
+  .card b { display: block; font-size: 18px; color: #fff; }
+  .card em { display: block; font-style: normal; color: var(--accent); font-size: 14px; margin: 2px 0 8px; }
+  .card span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 28px 0 40px; margin-top: 40px; }
+  @media (max-width: 720px) {
+    .gallery, .gallery.three { grid-template-columns: 1fr; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>RoteFahne</h1>
+    <p class="tag">I build worlds and the tools behind them: handcrafted places for Starfield, a galaxy-wide terrain overhaul, and large-scale audio mods for Total War.</p>
+    <nav class="jump">
+      <a href="#rustwood">Rustwood (Starfield Creation)</a>
+      <a href="#terrain">Starfield Terrain Lab</a>
+      <a href="#voice">Total War: WARHAMMER III</a>
+      <a href="#more">More mods</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="rustwood">
+  <p class="kicker">Starfield · Bethesda Creations · Released</p>
+  <h2>Rustwood — Frontier Mining Town</h2>
+  <p class="meta">Published December 2026 · Free · PC</p>
+  <p class="lead">A frontier mining town tucked into a mountain valley on Ursa Major II. Built from the base game's own buildings and props, with its own sculpted terrain, so the town feels like it has always been part of the landscape.</p>
+  <div class="facts">
+    <div class="fact"><b>28</b><span>named townsfolk</span></div>
+    <div class="fact"><b>2</b><span>shops + own landing pad</span></div>
+    <div class="fact"><b>3×3 cells</b><span>of custom terrain around the town</span></div>
+    <div class="fact"><b>Standalone</b><span>master file: Starfield.esm only</span></div>
+  </div>
+  <div class="gallery three">
+    <a href="img/rustwood_1.jpg"><img src="img/rustwood_1.jpg" alt="Rustwood street view" loading="lazy"></a>
+    <a href="img/rustwood_2.jpg"><img src="img/rustwood_2.jpg" alt="Rustwood town" loading="lazy"></a>
+    <a href="img/rustwood_3.jpg"><img src="img/rustwood_3.jpg" alt="Rustwood in the valley" loading="lazy"></a>
+    <a href="img/rustwood_4.jpg"><img src="img/rustwood_4.jpg" alt="Rustwood detail" loading="lazy"></a>
+    <a href="img/rustwood_5.jpg"><img src="img/rustwood_5.jpg" alt="Rustwood detail" loading="lazy"></a>
+    <a href="img/rustwood_6.jpg"><img src="img/rustwood_6.jpg" alt="Rustwood detail" loading="lazy"></a>
+  </div>
+  <h3>What went into it</h3>
+  <ul class="points">
+    <li><b>Town layout planned with my own tools</b> — 3D layout previews and automated checks for floating or buried objects — then finished and packaged with the Creation Kit: homes, workshops, the Rustwood General Store and a Chunks food stall.</li>
+    <li><b>Terrain shaped for the town.</b> The valley, the surrounding ridges and the flat building ground are custom terrain blocks, so the town sits naturally instead of floating on generic hills.</li>
+    <li><b>Clean, standalone package.</b> One plugin and one archive, no ini edits, no dependencies.</li>
+  </ul>
+  <div class="btns">
+    <a class="btn" href="https://creations.bethesda.net/en/starfield/details/829d9079-0884-4e27-88de-dfcdce305d11/Rustwood___Frontier_Mining_Town">View on Bethesda Creations</a>
+  </div>
+</section>
+
+<section id="terrain">
+  <p class="kicker">Starfield · In development</p>
+  <h2>Starfield Terrain Lab — a galaxy-wide terrain overhaul</h2>
+  <p class="meta">Currently in in-game testing · Planned release on Bethesda Creations</p>
+  <p class="lead">New landforms for the surfaces of more than 1,400 planets: karst towers rising out of the mist, alpine horns and knife-edge ridges, glacial troughs, slot canyons, mesa fields, braided river plains and ice-sheet crevasses. Story locations and handmade sites are left exactly as Bethesda built them.</p>
+  <div class="facts">
+    <div class="fact"><b>37</b><span>landform designs</span></div>
+    <div class="fact"><b>1,522</b><span>custom terrain blocks</span></div>
+    <div class="fact"><b>933</b><span>planets reshaped</span></div>
+    <div class="fact"><b>0</b><span>ini edits or engine changes</span></div>
+  </div>
+  <div class="gallery">
+    <a class="wide" href="img/terrain_01.jpg"><img src="img/terrain_01.jpg" alt="Karst towers rising out of the mist" loading="lazy"></a>
+    <a class="wide" href="img/terrain_02.jpg"><img src="img/terrain_02.jpg" alt="Jagged green peaks" loading="lazy"></a>
+    <a href="img/terrain_03.jpg"><img src="img/terrain_03.jpg" alt="Ice spires under a starry sky" loading="lazy"></a>
+    <a href="img/terrain_04.jpg"><img src="img/terrain_04.jpg" alt="Sunlit spires" loading="lazy"></a>
+    <a class="wide" href="img/terrain_05.jpg"><img src="img/terrain_05.jpg" alt="Peaks above a sea of clouds" loading="lazy"></a>
+    <a href="img/terrain_06.jpg"><img src="img/terrain_06.jpg" alt="Ochre needle peaks" loading="lazy"></a>
+    <a href="img/terrain_07.jpg"><img src="img/terrain_07.jpg" alt="Mountain range at the edge of a plain" loading="lazy"></a>
+    <a href="img/terrain_08.jpg"><img src="img/terrain_08.jpg" alt="Sea cliffs and islands" loading="lazy"></a>
+    <a href="img/terrain_09.jpg"><img src="img/terrain_09.jpg" alt="Slot canyon" loading="lazy"></a>
+    <a class="wide" href="img/terrain_10.jpg"><img src="img/terrain_10.jpg" alt="Explorer overlooking a mountain gorge" loading="lazy"></a>
+    <a href="img/terrain_11.jpg"><img src="img/terrain_11.jpg" alt="Misty summits" loading="lazy"></a>
+    <a href="img/terrain_12.jpg"><img src="img/terrain_12.jpg" alt="Dark peaks in fog" loading="lazy"></a>
+    <a href="img/terrain_13.jpg"><img src="img/terrain_13.jpg" alt="River in a deep valley" loading="lazy"></a>
+    <a href="img/terrain_14.jpg"><img src="img/terrain_14.jpg" alt="Alpine panorama" loading="lazy"></a>
+    <a href="img/terrain_15.jpg"><img src="img/terrain_15.jpg" alt="Mesa and jagged peaks" loading="lazy"></a>
+    <a href="img/terrain_16.jpg"><img src="img/terrain_16.jpg" alt="Karst peaks at sunrise" loading="lazy"></a>
+  </div>
+  <h3>How it works</h3>
+  <ul class="points">
+    <li><b>Own toolchain for Starfield's terrain data.</b> Python tools read and write the planet surface trees, terrain patterns, terrain blocks and their heightmap files directly, so the whole overhaul is plain plugin data: master file Starfield.esm only, inside the default height range, no ini or engine changes. That keeps it shippable as a Creation.</li>
+    <li><b>Landforms designed as continuous landscapes.</b> Each design is generated as one large heightfield, then cut into seam-matched 1.2 km blocks with edge variants, so mountain ranges run across cell borders and fade smoothly into vanilla neighbours.</li>
+    <li><b>A planner that decides what goes where.</b> Each planet gets main themes, regional variety and rare landmarks (capped at 2% per planet so special terrain stays special), chosen to suit living or lifeless worlds. Story locations and handmade sites are detected and protected: about 375,000 cells on 44 planets stay vanilla.</li>
+    <li><b>Surfaces and vegetation rebuilt for the new shapes.</b> Rock, scree, grass and soil layers follow slope and altitude (bare cliffs, scree at their feet, a tree line on high peaks), with matching density maps — over 9,000 textures packed in standard BA2 archives — so trees and rocks grow where the new terrain says they should.</li>
+    <li><b>Automated quality checks.</b> Every build runs 23 checks (seams, height ranges, record references, archive integrity, untouched story cells) plus an independent review before it goes into the game, followed by in-game testing at marked test sites.</li>
+  </ul>
+</section>
+
+<section id="voice">
+  <p class="kicker">Total War: WARHAMMER III · Steam Workshop</p>
+  <h2>Cathay Mandarin voice-over &amp; Voice Selector</h2>
+  <p class="meta">Released October 2026 · Free</p>
+  <p class="lead">A complete Mandarin voice-over for the Cathay faction — lords, heroes and 24 unit types — plus a companion tool that lets players pick the exact voice for any character. Shown here for the engineering behind it.</p>
+  <div class="facts">
+    <div class="fact"><b>3,299</b><span>subscribers (voice pack)</span></div>
+    <div class="fact"><b>631</b><span>subscribers (Voice Selector)</span></div>
+    <div class="fact"><b>20,000+</b><span>voice lines shipped</span></div>
+    <div class="fact"><b>24</b><span>unit types with their own voices and lines</span></div>
+  </div>
+  <h3>Technical highlights</h3>
+  <ul class="points">
+    <li><b>Soundbank engineering.</b> Parsed the game's Wwise soundbanks and built new banks that hook into the original event and mixer hierarchy, so new voice sets load alongside the originals without overwriting game files; a lightweight variant swaps audio by original IDs only for maximum compatibility.</li>
+    <li><b>Voice production pipeline.</b> Lines were rewritten per in-game trigger (not translated), synthesized with an open-source TTS model using the original English line as the emotion reference, generated in several takes, scored automatically with speech recognition, then loudness- and spectrum-matched to the original battle mix — about 63,000 takes for 20,000 shipped lines.</li>
+    <li><b>Voice Selector (Lua, 200 KB).</b> Discovers every voice set loaded at runtime — vanilla or from any mod, no compatibility patches — and lets players assign an exact voice to any lord or hero, with preview, per-save persistence and self-relocation after game updates.</li>
+  </ul>
+  <p class="note">Transparency: this Total War project uses AI-synthesized voices and AI-assisted script drafting, disclosed on its Workshop pages. My Starfield Creations contain no generative-AI content, in line with Bethesda's Creations rules.</p>
+  <div class="btns">
+    <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3822270650">Voice pack on Steam Workshop</a>
+    <a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3829205725">Voice Selector</a>
+    <a class="btn ghost" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3825994429">Lightweight edition</a>
+  </div>
+</section>
+
+<section id="more">
+  <p class="kicker">Total War: WARHAMMER III · Steam Workshop</p>
+  <h2>More gameplay &amp; interface mods</h2>
+  <p class="meta">18 Workshop mods in total · over 10,000 subscribers combined</p>
+  <div class="cards">
+    <a class="card" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3821443149">
+      <b>Cathay Warband Upgrades Rebalanced</b><em>1,729 subscribers</em>
+      <span>Rebuilt the whole unit-upgrade tree for an expanded Cathay roster: every unit placed by stats, role and recruitment cost, with clear early, mid and late-game paths and upgrade costs derived from price differences.</span>
+    </a>
+    <a class="card" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3821772673">
+      <b>More Ability &amp; Spell Slots</b><em>1,072 subscribers</em>
+      <span>Expands the battle UI from 6 to 12 spell and 18 ability slots without replacing a single UI file: a battle script measures the live layout and adds slots around it, so it aligns at any resolution and works with other UI mods.</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    RoteFahne on <a href="https://creations.bethesda.net/en/starfield/details/829d9079-0884-4e27-88de-dfcdce305d11/Rustwood___Frontier_Mining_Town">Bethesda Creations</a> · Fahne on <a href="https://steamcommunity.com/profiles/76561199095484696/myworkshopfiles/?appid=1142710">Steam Workshop</a> · Screenshots are in-game captures from development builds. Subscriber counts as of December 2026.
+  </div>
+</footer>
+
+</body>
+</html>
